@@ -607,7 +607,7 @@ func (dc *Context) DrawRoundedRectangle(x, y, w, h, r float64) {
 
 func (dc *Context) DrawEllipticalArc(x, y, rx, ry, angle1, angle2 float64) {
 	const n = 16
-	for i := 0; i < n; i++ {
+	for i := range n {
 		p1 := float64(i+0) / n
 		p2 := float64(i+1) / n
 		a1 := angle1 + (angle2-angle1)*p1
@@ -654,7 +654,7 @@ func (dc *Context) DrawRegularPolygon(n int, x, y, r, rotation float64) {
 		rotation += angle / 2
 	}
 	dc.NewSubPath()
-	for i := 0; i < n; i++ {
+	for i := range n {
 		a := rotation + angle*float64(i)
 		dc.LineTo(x+r*math.Cos(a), y+r*math.Sin(a))
 	}
@@ -691,7 +691,7 @@ func (dc *Context) DrawImageAnchored(im image.Image, x, y int, ax, ay float64) {
 
 func (dc *Context) SetFontFace(fontFace font.Face) {
 	dc.fontFace = fontFace
-	dc.fontHeight = float64(fontFace.Metrics().Height) / 64
+	dc.fontHeight = (float64(fontFace.Metrics().Height) / 64) * 72 / 96
 }
 
 func (dc *Context) LoadFontFace(path string, points float64) error {
