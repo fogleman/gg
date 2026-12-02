@@ -1,9 +1,11 @@
 package gg
 
 import (
+	"bytes"
 	"crypto/md5"
 	"flag"
 	"fmt"
+	"image"
 	"image/color"
 	"math/rand"
 	"testing"
@@ -222,6 +224,30 @@ func TestDrawImage(t *testing.T) {
 	dc.DrawImage(src.Image(), 50, 50)
 	saveImage(dc, "TestDrawImage")
 	checkHash(t, dc, "282afbc134676722960b6bec21305b15")
+}
+
+func TestDrawImageAnchoredSubImage(t *testing.T) {
+	parent := image.NewRGBA(image.Rect(0, 0, 16, 16))
+	crop := parent.SubImage(image.Rect(5, 7, 9, 9)).(*image.RGBA)
+	tile := image.NewRGBA(image.Rect(0, 0, 4, 2))
+	for y := 0; y < 2; y++ {
+		for x := 0; x < 4; x++ {
+			c := color.RGBA{uint8(40 * x), uint8(70 * y), 30, 255}
+			crop.SetRGBA(x+5, y+7, c)
+			tile.SetRGBA(x, y, c)
+		}
+	}
+	for _, anchor := range []float64{0, 0.5} {
+		draw := func(im image.Image) *Context {
+			dc := NewContext(32, 32)
+			dc.Scale(2, 2)
+			dc.DrawImageAnchored(im, 7, 6, anchor, anchor)
+			return dc
+		}
+		if !bytes.Equal(draw(crop).im.Pix, draw(tile).im.Pix) {
+			t.Errorf("subimage moved relative to the zero-origin tile for anchor %g", anchor)
+		}
+	}
 }
 
 func TestSetPixel(t *testing.T) {
