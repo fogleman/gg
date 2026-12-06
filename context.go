@@ -531,9 +531,14 @@ func (dc *Context) AsMask() *image.Alpha {
 func (dc *Context) InvertMask() {
 	if dc.mask == nil {
 		dc.mask = image.NewAlpha(dc.im.Bounds())
-	} else {
-		for i, a := range dc.mask.Pix {
-			dc.mask.Pix[i] = 255 - a
+		return
+	}
+	mask := dc.mask
+	for y := mask.Rect.Min.Y; y < mask.Rect.Max.Y; y++ {
+		start := mask.PixOffset(mask.Rect.Min.X, y)
+		row := mask.Pix[start : start+mask.Rect.Dx()]
+		for x, a := range row {
+			row[x] = 255 - a
 		}
 	}
 }
