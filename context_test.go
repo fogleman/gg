@@ -1,9 +1,11 @@
 package gg
 
 import (
+	"bytes"
 	"crypto/md5"
 	"flag"
 	"fmt"
+	"image"
 	"image/color"
 	"math/rand"
 	"testing"
@@ -177,6 +179,21 @@ func TestClip(t *testing.T) {
 	}
 	saveImage(dc, "TestClip")
 	checkHash(t, dc, "762c32374d529fd45ffa038b05be7865")
+}
+
+func TestInvertMaskSubImage(t *testing.T) {
+	parent := image.NewAlpha(image.Rect(0, 0, 3, 2))
+	copy(parent.Pix, []byte{1, 2, 3, 4, 5, 6})
+	mask := parent.SubImage(image.Rect(1, 0, 2, 2)).(*image.Alpha)
+	dc := NewContext(1, 2)
+	if err := dc.SetMask(mask); err != nil {
+		t.Fatal(err)
+	}
+	dc.InvertMask()
+	want := []byte{1, 253, 3, 4, 250, 6}
+	if !bytes.Equal(parent.Pix, want) {
+		t.Fatalf("parent pixels: got %v, want %v", parent.Pix, want)
+	}
 }
 
 func TestPushPop(t *testing.T) {
