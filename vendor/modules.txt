@@ -2,7 +2,7 @@
 ## explicit
 github.com/golang/freetype/raster
 github.com/golang/freetype/truetype
-# golang.org/x/image v0.48.0
+# golang.org/x/image v0.49.0
 ## explicit; go 1.26.0
 golang.org/x/image/draw
 golang.org/x/image/font
