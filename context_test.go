@@ -11,7 +11,7 @@ import (
 
 var save bool
 
-func init() {
+func main() {
 	flag.BoolVar(&save, "save", false, "save PNG output for each test case")
 	flag.Parse()
 }
@@ -60,7 +60,7 @@ func TestLines(t *testing.T) {
 	dc.SetRGB(0.5, 0.5, 0.5)
 	dc.Clear()
 	rnd := rand.New(rand.NewSource(99))
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		x1 := rnd.Float64() * 100
 		y1 := rnd.Float64() * 100
 		x2 := rnd.Float64() * 100
@@ -79,7 +79,7 @@ func TestCircles(t *testing.T) {
 	dc.SetRGB(1, 1, 1)
 	dc.Clear()
 	rnd := rand.New(rand.NewSource(99))
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		x := rnd.Float64() * 100
 		y := rnd.Float64() * 100
 		r := rnd.Float64()*10 + 5
@@ -99,7 +99,7 @@ func TestQuadratic(t *testing.T) {
 	dc.SetRGB(0.25, 0.25, 0.25)
 	dc.Clear()
 	rnd := rand.New(rand.NewSource(99))
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		x1 := rnd.Float64() * 100
 		y1 := rnd.Float64() * 100
 		x2 := rnd.Float64() * 100
@@ -121,7 +121,7 @@ func TestCubic(t *testing.T) {
 	dc.SetRGB(0.75, 0.75, 0.75)
 	dc.Clear()
 	rnd := rand.New(rand.NewSource(99))
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		x1 := rnd.Float64() * 100
 		y1 := rnd.Float64() * 100
 		x2 := rnd.Float64() * 100
@@ -145,9 +145,9 @@ func TestFill(t *testing.T) {
 	dc.SetRGB(1, 1, 1)
 	dc.Clear()
 	rnd := rand.New(rand.NewSource(99))
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		dc.NewSubPath()
-		for j := 0; j < 10; j++ {
+		for range 10 {
 			x := rnd.Float64() * 100
 			y := rnd.Float64() * 100
 			dc.LineTo(x, y)
@@ -167,7 +167,7 @@ func TestClip(t *testing.T) {
 	dc.DrawCircle(50, 50, 40)
 	dc.Clip()
 	rnd := rand.New(rand.NewSource(99))
-	for i := 0; i < 1000; i++ {
+	for range 1000 {
 		x := rnd.Float64() * 100
 		y := rnd.Float64() * 100
 		r := rnd.Float64()*10 + 5
@@ -230,8 +230,8 @@ func TestSetPixel(t *testing.T) {
 	dc.Clear()
 	dc.SetRGB(0, 1, 0)
 	i := 0
-	for y := 0; y < 100; y++ {
-		for x := 0; x < 100; x++ {
+	for y := range 100 {
+		for x := range 100 {
 			if i%31 == 0 {
 				dc.SetPixel(x, y)
 			}
@@ -289,7 +289,7 @@ func TestDashes(t *testing.T) {
 	dc.SetRGB(1, 1, 1)
 	dc.Clear()
 	rnd := rand.New(rand.NewSource(99))
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		x1 := rnd.Float64() * 100
 		y1 := rnd.Float64() * 100
 		x2 := rnd.Float64() * 100
