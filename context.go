@@ -58,6 +58,7 @@ type Context struct {
 	height        int
 	rasterizer    *raster.Rasterizer
 	im            *image.RGBA
+	original      *image.RGBA
 	mask          *image.Alpha
 	color         color.Color
 	fillPattern   Pattern
@@ -96,11 +97,20 @@ func NewContextForImage(im image.Image) *Context {
 func NewContextForRGBA(im *image.RGBA) *Context {
 	w := im.Bounds().Size().X
 	h := im.Bounds().Size().Y
+	// Raster coordinates start at (0, 0). A subimage already points into
+	// the parent's pixels at its own origin, so only adjust the header.
+	original := im
+	if im.Rect.Min != image.ZP {
+		view := *im
+		view.Rect = view.Rect.Sub(view.Rect.Min)
+		im = &view
+	}
 	return &Context{
 		width:         w,
 		height:        h,
 		rasterizer:    raster.NewRasterizer(w, h),
 		im:            im,
+		original:      original,
 		color:         color.Transparent,
 		fillPattern:   defaultFillStyle,
 		strokePattern: defaultStrokeStyle,
@@ -123,7 +133,7 @@ func (dc *Context) GetCurrentPoint() (Point, bool) {
 
 // Image returns the image that has been drawn by this context.
 func (dc *Context) Image() image.Image {
-	return dc.im
+	return dc.original
 }
 
 // Width returns the width of the image in pixels.
