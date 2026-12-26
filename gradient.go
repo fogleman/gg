@@ -211,7 +211,7 @@ func norm(value, a, b float64) float64 {
 }
 
 func getColor(pos float64, stops stops) color.Color {
-	if pos <= 0.0 || len(stops) == 1 {
+	if pos < stops[0].pos || pos <= 0 || len(stops) == 1 {
 		return stops[0].color
 	}
 
