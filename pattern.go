@@ -41,23 +41,25 @@ type surfacePattern struct {
 
 func (p *surfacePattern) ColorAt(x, y int) color.Color {
 	b := p.im.Bounds()
+	if b.Empty() {
+		return color.Transparent
+	}
 	switch p.op {
 	case RepeatX:
-		if y >= b.Dy() {
+		if y < 0 || y >= b.Dy() {
 			return color.Transparent
 		}
 	case RepeatY:
-		if x >= b.Dx() {
+		if x < 0 || x >= b.Dx() {
 			return color.Transparent
 		}
 	case RepeatNone:
-		if x >= b.Dx() || y >= b.Dy() {
+		if x < 0 || y < 0 || x >= b.Dx() || y >= b.Dy() {
 			return color.Transparent
 		}
 	}
-	x = x%b.Dx() + b.Min.X
-	y = y%b.Dy() + b.Min.Y
-	return p.im.At(x, y)
+	pt := image.Pt(x, y).Mod(b.Sub(b.Min)).Add(b.Min)
+	return p.im.At(pt.X, pt.Y)
 }
 
 func NewSurfacePattern(im image.Image, op RepeatOp) Pattern {
